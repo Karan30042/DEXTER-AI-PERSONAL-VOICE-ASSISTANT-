@@ -1,0 +1,225 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>DEXTER OS</title>
+    <link rel="stylesheet" href="style.css">
+    <script src="script.js" defer></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body>
+    <div class="app-container">
+        
+        <!-- TOP OS STATUS BAR -->
+        <header class="os-top-bar">
+            <div class="top-bar-left">
+                <div class="win-dots">
+                    <span class="dot red"></span>
+                    <span class="dot yellow"></span>
+                    <span class="dot green"></span>
+                </div>
+                <div class="os-badge">
+                    <i class="fa-solid fa-microchip"></i> DEXTER OS <span class="version-tag">v3.8 NATIVE</span>
+                </div>
+            </div>
+            <div class="top-bar-center">
+                <span class="encryption-pill"><i class="fa-solid fa-shield-halved"></i> NEURAL ENCRYPTION ACTIVE</span>
+                <span class="mic-status-pill" id="global-mic-badge"><i class="fa-solid fa-microphone"></i> VOICE DETECTION LIVE</span>
+            </div>
+            <div class="top-bar-right">
+                <span class="latency-badge"><i class="fa-solid fa-wifi"></i> <span id="latency-val">12ms</span></span>
+                <div class="system-datetime">
+                    <span id="top-bar-time">--:--:--</span>
+                    <span id="top-bar-date" class="date-tag">--- -- ---</span>
+                </div>
+            </div>
+        </header>
+
+        <!-- MAIN DASHBOARD HUB -->
+        <div class="dashboard-grid">
+            
+            <!-- LEFT PANEL: TELEMETRY & DIAGNOSTICS -->
+            <aside class="left-panel">
+                <div class="panel-section telemetry-panel">
+                    <div class="section-header">
+                        <h3><i class="fa-solid fa-chart-simple"></i> SYSTEM TELEMETRY</h3>
+                        <span class="live-os-badge">LIVE OS <i class="fa-solid fa-rotate"></i></span>
+                    </div>
+
+                    <!-- CPU Card -->
+                    <div class="telemetry-card">
+                        <div class="card-label">
+                            <span><i class="fa-solid fa-cpu"></i> CPU Usage</span>
+                            <span id="cpu-value" class="highlight-val">--%</span>
+                        </div>
+                        <div class="progress-track cpu-track">
+                            <div class="progress-bar" id="cpu-bar" style="width: 0%;"></div>
+                        </div>
+                        <span class="card-subtext" id="cpu-subtext">2 Cores Active</span>
+                    </div>
+
+                    <!-- RAM Card -->
+                    <div class="telemetry-card">
+                        <div class="card-label">
+                            <span><i class="fa-solid fa-memory"></i> RAM Usage</span>
+                            <span id="ram-value" class="highlight-val">--%</span>
+                        </div>
+                        <div class="progress-track ram-track">
+                            <div class="progress-bar" id="ram-bar" style="width: 0%;"></div>
+                        </div>
+                        <span class="card-subtext" id="ram-subtext">Utilization: --%</span>
+                    </div>
+
+                    <!-- Storage Card -->
+                    <div class="telemetry-card">
+                        <div class="card-label">
+                            <span><i class="fa-solid fa-hard-drive"></i> Storage</span>
+                            <span id="storage-value" class="highlight-val">--%</span>
+                        </div>
+                        <div class="progress-track storage-track">
+                            <div class="progress-bar" id="storage-bar" style="width: 0%;"></div>
+                        </div>
+                        <span class="card-subtext" id="storage-subtext">Primary Disk: --% Used</span>
+                    </div>
+
+                    <!-- Battery Card -->
+                    <div class="telemetry-card">
+                        <div class="card-label">
+                            <span><i class="fa-solid fa-battery-three-quarters"></i> Battery</span>
+                            <span id="battery-value" class="highlight-val">--%</span>
+                        </div>
+                        <div class="progress-track battery-track">
+                            <div class="progress-bar" id="battery-bar" style="width: 0%;"></div>
+                        </div>
+                        <span class="card-subtext" id="battery-subtext">Status: Nominal</span>
+                    </div>
+
+                    <!-- Network Card -->
+                    <div class="telemetry-card net-card">
+                        <div class="card-label">
+                            <span><i class="fa-solid fa-network-wired"></i> Network</span>
+                            <span class="net-status-text" id="net-state"><span class="pulse-dot inline-online"></span> Connected</span>
+                        </div>
+                        <div class="net-visual-row">
+                            <span class="net-type">4G</span>
+                            <svg class="net-wave-svg" viewBox="0 0 120 20">
+                                <path d="M0,10 Q15,2 30,10 T60,10 T90,10 T120,10" fill="none" stroke="var(--cyan-glow)" stroke-width="1.5"></path>
+                            </svg>
+                        </div>
+                    </div>
+
+                    <!-- OS Shortcuts Panel inside left column -->
+                    <div class="shortcuts-grid">
+                        <span class="shortcut-label">OS SHORTCUTS:</span>
+                        <div class="shortcut-buttons">
+                            <button class="sh-btn" onclick="sendShortcut('CPU Usage')"><i class="fa-solid fa-terminal"></i> CPU Usage</button>
+                            <button class="sh-btn" onclick="sendShortcut('Battery Status')"><i class="fa-solid fa-terminal"></i> Battery Status</button>
+                            <button class="sh-btn" onclick="sendShortcut('Open Chrome')"><i class="fa-solid fa-terminal"></i> Open Chrome</button>
+                            <button class="sh-btn" onclick="sendShortcut('Downloads Folder')"><i class="fa-solid fa-terminal"></i> Downloads Folder</button>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- DIAGNOSTICS PANEL -->
+                <div class="panel-section diagnostics-panel">
+                    <div class="section-header">
+                        <h3><i class="fa-solid fa-shield-virus"></i> DEXTER OS KERNEL DIAGNOSTICS</h3>
+                    </div>
+                    <div class="diagnostic-meta">
+                        <div class="diag-row">
+                            <span class="lbl">OS Kernel:</span>
+                            <span class="val text-muted">v3.8.4-x86_64</span>
+                        </div>
+                        <div class="diag-row">
+                            <span class="lbl">Security Subsystem:</span>
+                            <span class="val text-active">Enforced • Active</span>
+                        </div>
+                        <div class="diag-row">
+                            <span class="lbl">Neural Processor:</span>
+                            <span class="val text-gemini">Gemini 3.5 Engine</span>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+
+            <!-- CENTER PANEL: VOICE INTERACTIVE HOLOGRAM -->
+            <main class="center-panel">
+                <div class="assistant-label-header">
+                    <h2>DEXTER VOICE ASSISTANT</h2>
+                    <p class="sub-lead">ALWAYS LISTENING • NATIVE DESKTOP CORE</p>
+                </div>
+
+                <!-- HOLOGRAM ORB INTERACTIVE VISUALIZER -->
+                <div class="hologram-visualizer-space">
+                    <div class="visualizer-rings-container">
+                        <!-- Advanced Triple Orbit Rings -->
+                        <div class="ring-orbit ring-outer" id="orbit-outer">
+                            <span class="orbit-dot dot-cyan"></span>
+                        </div>
+                        <div class="ring-orbit ring-middle" id="orbit-middle">
+                            <span class="orbit-dot dot-magenta"></span>
+                        </div>
+                        <div class="ring-orbit ring-inner" id="orbit-inner">
+                            <span class="orbit-dot dot-green"></span>
+                        </div>
+                        
+                        <!-- Core Pulsating Orb (Increased size) -->
+                        <div class="hologram-orb-core state-idle" id="hologram-voice-orb">
+                            <!-- Holographic Scanline Overlay -->
+                            <div class="holo-scanline"></div>
+                            
+                            <div class="orb-internal-face">
+                                <div class="audio-waves-icon" id="inner-wave-bars">
+                                    <span></span><span></span><span></span><span></span><span></span><span></span><span></span>
+                                </div>
+                                <div class="core-branding">
+                                    <span class="name">DEXTER</span>
+                                    <span class="ver">CORE v3.8</span>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Status Panel below Orb -->
+                <div class="orb-indicator-tray">
+                    <div class="visualizer-status-pill" id="status-pill-indicator">
+                        <span class="status-pulse-dot" id="status-dot"></span>
+                        <span id="status-text-msg">Ready</span>
+                    </div>
+                </div>
+                
+                <!-- Bottom Equalizer Screen Bars -->
+                <footer class="system-bottom-equalizer" id="equalizer-bars-row"></footer>
+            </main>
+
+            <!-- RIGHT PANEL: LIVE CONVERSATION STREAM -->
+            <aside class="right-panel">
+                <div class="panel-section chat-log-panel">
+                    <div class="section-header">
+                        <h3><i class="fa-solid fa-receipt"></i> LIVE CONVERSATION LOG</h3>
+                        <div class="speaking-notif-badge" id="assistant-speaking-badge" style="display:none;">
+                            <i class="fa-solid fa-volume-high"></i> DEXTER is speaking...
+                        </div>
+                    </div>
+
+                    <div class="conversation-log-container" id="chat-conversation-log">
+                        <!-- Initial Greeting or Blank -->
+                        <div class="convo-log-item assistant">
+                            <div class="item-header-meta">
+                                <span class="actor-title"><i class="fa-solid fa-robot"></i> DEXTER</span>
+                                <span class="timestamp" id="init-time">--:--</span>
+                            </div>
+                            <div class="item-bubble-box">
+                                System booted successfully. Hello boss! Main continuous mode me live hoon, aap bolkar direct command de sakte hain.
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </aside>
+            
+        </div>
+    </div>
+</body>
+</html>

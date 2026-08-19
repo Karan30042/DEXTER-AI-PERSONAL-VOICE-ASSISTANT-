@@ -1,0 +1,739 @@
+/* --- GLOBAL CONFIG & DESIGN VARIABLES --- */
+:root {
+    --bg-os: #05080c;
+    --bg-panel: rgba(10, 16, 26, 0.85);
+    --bg-card: rgba(15, 23, 38, 0.5);
+    --border-cyan: rgba(0, 188, 212, 0.15);
+    --border-cyan-active: rgba(0, 188, 212, 0.4);
+    --cyan-glow: #00bcd4;
+    --magenta-glow: #e040fb;
+    --green-glow: #00e676;
+    --yellow-glow: #ffb300;
+    
+    --text-primary: #f1f5f9;
+    --text-dim: #64748b;
+    --text-muted: #475569;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+    font-family: 'Consolas', 'Segoe UI', Courier, monospace;
+}
+
+body {
+    background-color: var(--bg-os);
+    color: var(--text-primary);
+    overflow: hidden;
+    height: 100vh;
+    width: 100vw;
+}
+
+.app-container {
+    display: flex;
+    flex-direction: column;
+    width: 100vw;
+    height: 100vh;
+    background-image: 
+        radial-gradient(circle at 50% 40%, rgba(13, 24, 41, 0.8) 0%, var(--bg-os) 85%),
+        linear-gradient(rgba(255, 255, 255, 0.005) 1px, transparent 1px),
+        linear-gradient(90deg, rgba(255, 255, 255, 0.005) 1px, transparent 1px);
+    background-size: 100% 100%, 30px 30px, 30px 30px;
+}
+
+/* --- TOP OS STATUS BAR --- */
+.os-top-bar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 10px 24px;
+    background-color: rgba(7, 11, 18, 0.95);
+    border-bottom: 1px solid var(--border-cyan);
+    height: 48px;
+    font-size: 11px;
+    letter-spacing: 1px;
+}
+
+.top-bar-left, .top-bar-center, .top-bar-right {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+}
+
+.win-dots {
+    display: flex;
+    gap: 6px;
+}
+
+.win-dots .dot {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.win-dots .red { background-color: #ff5f56; }
+.win-dots .yellow { background-color: #ffbd2e; }
+.win-dots .green { background-color: #27c93f; }
+
+.os-badge {
+    color: var(--text-primary);
+    font-weight: bold;
+}
+.version-tag {
+    color: var(--cyan-glow);
+    font-size: 10px;
+    margin-left: 4px;
+}
+
+.encryption-pill {
+    background-color: rgba(0, 188, 212, 0.05);
+    border: 1px solid rgba(0, 188, 212, 0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--cyan-glow);
+}
+
+.mic-status-pill {
+    background-color: rgba(0, 230, 118, 0.05);
+    border: 1px solid rgba(0, 230, 118, 0.2);
+    padding: 4px 10px;
+    border-radius: 4px;
+    color: var(--green-glow);
+}
+
+.latency-badge {
+    color: var(--text-dim);
+}
+
+.system-datetime {
+    font-weight: bold;
+    display: flex;
+    gap: 8px;
+}
+.date-tag {
+    color: var(--text-dim);
+}
+
+/* --- CORE INTERFACE GRID --- */
+.dashboard-grid {
+    display: grid;
+    grid-template-columns: 340px 1fr 380px;
+    height: calc(100vh - 48px);
+    width: 100vw;
+}
+
+/* Panels Base Styling */
+.left-panel, .right-panel {
+    background-color: var(--bg-panel);
+    border-right: 1px solid var(--border-cyan);
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    overflow-y: auto;
+}
+
+.right-panel {
+    border-right: none;
+    border-left: 1px solid var(--border-cyan);
+}
+
+.panel-section {
+    background-color: var(--bg-card);
+    border: 1px solid var(--border-cyan);
+    border-radius: 6px;
+    padding: 16px;
+    display: flex;
+    flex-direction: column;
+}
+
+.section-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 16px;
+    border-bottom: 1px solid var(--border-cyan);
+    padding-bottom: 10px;
+}
+
+.section-header h3 {
+    font-size: 12px;
+    color: var(--cyan-glow);
+    font-weight: bold;
+    letter-spacing: 1px;
+}
+
+.live-os-badge {
+    background-color: rgba(0, 230, 118, 0.08);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    color: var(--green-glow);
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 6px;
+    border-radius: 3px;
+}
+
+/* --- TELEMETRY GRAPHICS --- */
+.telemetry-panel {
+    flex-grow: 1;
+}
+
+.telemetry-card {
+    margin-bottom: 14px;
+    background-color: rgba(7, 11, 18, 0.4);
+    border: 1px solid rgba(0, 188, 212, 0.05);
+    border-radius: 4px;
+    padding: 10px 12px;
+}
+
+.card-label {
+    display: flex;
+    justify-content: space-between;
+    font-size: 11px;
+    color: var(--text-primary);
+    margin-bottom: 6px;
+}
+.card-label i {
+    color: var(--cyan-glow);
+    margin-right: 6px;
+}
+.highlight-val {
+    color: var(--cyan-glow);
+    font-weight: bold;
+}
+
+.progress-track {
+    width: 100%;
+    height: 4px;
+    background-color: rgba(255, 255, 255, 0.03);
+    border-radius: 2px;
+    overflow: hidden;
+    margin-bottom: 4px;
+}
+.progress-bar {
+    height: 100%;
+    border-radius: 2px;
+    transition: width 0.5s cubic-bezier(0.1, 0.8, 0.2, 1);
+}
+
+.cpu-track .progress-bar {
+    background: linear-gradient(90deg, #00acc1, var(--cyan-glow));
+    box-shadow: 0 0 8px var(--cyan-glow);
+}
+.ram-track .progress-bar {
+    background: linear-gradient(90deg, #ba68c8, var(--magenta-glow));
+    box-shadow: 0 0 8px var(--magenta-glow);
+}
+.storage-track .progress-bar {
+    background: linear-gradient(90deg, #0288d1, #29b6f6);
+    box-shadow: 0 0 8px #29b6f6;
+}
+.battery-track .progress-bar {
+    background: linear-gradient(90deg, #00c853, var(--green-glow));
+    box-shadow: 0 0 8px var(--green-glow);
+}
+
+.card-subtext {
+    font-size: 9px;
+    color: var(--text-dim);
+}
+
+.net-visual-row {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    margin-top: 6px;
+}
+.net-type {
+    font-size: 10px;
+    color: var(--text-dim);
+    border: 1px solid var(--border-cyan);
+    padding: 1px 4px;
+    border-radius: 3px;
+}
+.net-wave-svg {
+    width: 80px;
+    height: 14px;
+}
+
+/* --- SHORTCUT BUTTONS --- */
+.shortcuts-grid {
+    margin-top: 14px;
+    border-top: 1px solid rgba(0, 188, 212, 0.1);
+    padding-top: 12px;
+}
+.shortcut-label {
+    font-size: 9px;
+    color: var(--text-dim);
+    font-weight: bold;
+    display: block;
+    margin-bottom: 8px;
+}
+.shortcut-buttons {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 8px;
+}
+.sh-btn {
+    background-color: rgba(0, 188, 212, 0.02);
+    border: 1px solid rgba(0, 188, 212, 0.15);
+    color: var(--text-primary);
+    padding: 6px 10px;
+    border-radius: 4px;
+    cursor: pointer;
+    font-size: 9px;
+    text-align: left;
+    transition: all 0.2s ease;
+}
+.sh-btn i {
+    color: var(--cyan-glow);
+    margin-right: 4px;
+}
+.sh-btn:hover {
+    background-color: rgba(0, 188, 212, 0.1);
+    border-color: var(--cyan-glow);
+    box-shadow: 0 0 8px rgba(0, 188, 212, 0.2);
+}
+
+/* --- DIAGNOSTICS VIEW --- */
+.diagnostics-panel {
+    background-color: rgba(5, 8, 12, 0.8);
+}
+.diagnostic-meta {
+    display: flex;
+    flex-direction: column;
+    gap: 8px;
+}
+.diag-row {
+    display: flex;
+    justify-content: space-between;
+    font-size: 10px;
+}
+.diag-row .lbl {
+    color: var(--text-dim);
+}
+.text-active {
+    color: var(--green-glow);
+}
+.text-gemini {
+    color: var(--cyan-glow);
+}
+
+/* --- CENTER PANEL (HOLOGRAM ENGINE) --- */
+.center-panel {
+    display: flex;
+    flex-direction: column;
+    padding: 24px;
+    justify-content: space-between;
+    position: relative;
+    overflow: hidden;
+}
+
+.assistant-label-header {
+    text-align: center;
+    margin-top: 10px;
+}
+.assistant-label-header h2 {
+    font-size: 16px;
+    letter-spacing: 3px;
+    color: var(--text-primary);
+    text-shadow: 0 0 10px rgba(255, 255, 255, 0.15);
+}
+.sub-lead {
+    font-size: 9px;
+    color: var(--text-dim);
+    letter-spacing: 2px;
+    margin-top: 6px;
+}
+
+/* --- HOLOGRAM ORB GRAPHICS (SCALED UP UPWARDS & ANIMATIONS ENHANCED) --- */
+.hologram-visualizer-space {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    flex-grow: 1;
+}
+
+.visualizer-rings-container {
+    position: relative;
+    width: 420px; /* Increased from 280px */
+    height: 420px; /* Increased from 280px */
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+/* Orbital Rings */
+.ring-orbit {
+    position: absolute;
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+}
+
+.ring-outer {
+    width: 418px;
+    height: 418px;
+    border: 1px dashed rgba(0, 188, 212, 0.18);
+    animation: ringSpinCounter 28s linear infinite;
+}
+
+.ring-middle {
+    width: 330px;
+    height: 330px;
+    border: 1px dotted rgba(224, 64, 251, 0.2);
+    animation: ringSpin 18s linear infinite;
+}
+
+.ring-inner {
+    width: 250px;
+    height: 250px;
+    border: 1px dashed rgba(0, 230, 118, 0.12);
+    animation: ringSpinCounter 12s linear infinite;
+}
+
+/* Orbital Moving Dots */
+.orbit-dot {
+    position: absolute;
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+}
+.ring-outer .dot-cyan {
+    top: 45px;
+    left: 45px;
+    background-color: var(--cyan-glow);
+    box-shadow: 0 0 12px var(--cyan-glow);
+}
+.ring-middle .dot-magenta {
+    bottom: 35px;
+    right: 35px;
+    background-color: var(--magenta-glow);
+    box-shadow: 0 0 12px var(--magenta-glow);
+}
+.ring-inner .dot-green {
+    top: 10px;
+    right: 120px;
+    background-color: var(--green-glow);
+    box-shadow: 0 0 10px var(--green-glow);
+}
+
+/* Outer Pulsating Orb Core (Perfect scaling) */
+.hologram-orb-core {
+    width: 210px; /* Increased from 150px */
+    height: 210px; /* Increased from 150px */
+    border-radius: 50%;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    position: relative;
+    transition: all 0.5s cubic-bezier(0.4, 0, 0.2, 1);
+    overflow: hidden;
+}
+
+.orb-internal-face {
+    width: 196px; /* Scaled perfectly */
+    height: 196px;
+    border-radius: 50%;
+    background-color: rgba(4, 7, 12, 0.98);
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 14px;
+    border: 1.5px solid rgba(0, 188, 212, 0.3);
+    box-shadow: inset 0 0 25px rgba(0, 188, 212, 0.15);
+    z-index: 2;
+}
+
+/* Moving Scanning Laser bar overlay */
+.holo-scanline {
+    position: absolute;
+    top: -50%;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: linear-gradient(to bottom, transparent 45%, rgba(0, 188, 212, 0.2) 50%, transparent 55%);
+    animation: verticalScan 4.5s infinite linear;
+    z-index: 3;
+    pointer-events: none;
+}
+
+.audio-waves-icon {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    height: 45px;
+}
+.audio-waves-icon span {
+    width: 4px;
+    background-color: rgba(0, 188, 212, 0.25);
+    border-radius: 2px;
+    transition: height 0.12s ease-out;
+}
+.audio-waves-icon span:nth-child(1) { height: 12px; }
+.audio-waves-icon span:nth-child(2) { height: 22px; }
+.audio-waves-icon span:nth-child(3) { height: 35px; }
+.audio-waves-icon span:nth-child(4) { height: 42px; }
+.audio-waves-icon span:nth-child(5) { height: 26px; }
+.audio-waves-icon span:nth-child(6) { height: 16px; }
+.audio-waves-icon span:nth-child(7) { height: 10px; }
+
+.core-branding {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+}
+.core-branding .name {
+    font-size: 13px;
+    font-weight: 800;
+    color: var(--text-primary);
+    letter-spacing: 3px;
+}
+.core-branding .ver {
+    font-size: 8px;
+    color: var(--text-dim);
+    letter-spacing: 1px;
+    margin-top: 3px;
+}
+
+/* Visualizer Core Interaction States */
+.state-idle {
+    border: 2px solid rgba(0, 188, 212, 0.35);
+    box-shadow: 
+        0 0 30px rgba(0, 188, 212, 0.1),
+        inset 0 0 15px rgba(0, 188, 212, 0.05);
+    animation: orbFloating 4s infinite ease-in-out;
+}
+
+/* User Speaking / Listening State */
+.state-listening {
+    border: 2.5px solid var(--cyan-glow);
+    box-shadow: 
+        0 0 45px rgba(0, 188, 212, 0.5),
+        inset 0 0 25px rgba(0, 188, 212, 0.2);
+    animation: soundAbsorbing 0.6s infinite alternate, orbFloating 1.8s infinite ease-in-out;
+}
+.state-listening .audio-waves-icon span {
+    background-color: var(--cyan-glow);
+    box-shadow: 0 0 10px var(--cyan-glow);
+}
+
+/* Thinking / Working State */
+.state-thinking {
+    border: 2.5px dashed var(--yellow-glow);
+    box-shadow: 
+        0 0 40px rgba(255, 179, 0, 0.4),
+        inset 0 0 20px rgba(255, 179, 0, 0.15);
+    animation: ringSpin 2.5s linear infinite;
+}
+.state-thinking .audio-waves-icon span {
+    background-color: var(--yellow-glow);
+    box-shadow: 0 0 10px var(--yellow-glow);
+}
+
+/* Assistant Output Speaking State */
+.state-speaking {
+    border: 2.5px solid var(--green-glow);
+    box-shadow: 
+        0 0 50px rgba(0, 230, 118, 0.5),
+        inset 0 0 30px rgba(0, 230, 118, 0.25);
+    animation: soundOutputting 0.2s infinite alternate, orbFloating 2.8s infinite ease-in-out;
+}
+.state-speaking .audio-waves-icon span {
+    background-color: var(--green-glow);
+    box-shadow: 0 0 10px var(--green-glow);
+}
+
+/* Dynamic Status Trays */
+.orb-indicator-tray {
+    display: flex;
+    justify-content: center;
+    margin-bottom: 20px;
+}
+
+.visualizer-status-pill {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    background-color: rgba(7, 11, 18, 0.85);
+    border: 1px solid rgba(0, 188, 212, 0.25);
+    padding: 6px 16px;
+    border-radius: 50px;
+    font-size: 11px;
+    color: var(--text-primary);
+    font-weight: bold;
+}
+
+.status-pulse-dot {
+    width: 6px;
+    height: 6px;
+    border-radius: 50%;
+    background-color: var(--cyan-glow);
+    box-shadow: 0 0 6px var(--cyan-glow);
+}
+
+/* Active breathing colors for status pill dot */
+.pill-listening { background-color: var(--cyan-glow) !important; box-shadow: 0 0 8px var(--cyan-glow) !important; }
+.pill-thinking { background-color: var(--yellow-glow) !important; box-shadow: 0 0 8px var(--yellow-glow) !important; }
+.pill-speaking { background-color: var(--green-glow) !important; box-shadow: 0 0 8px var(--green-glow) !important; }
+
+/* --- RIGHT PANEL (LIVE CONVERSATION LOG) --- */
+.chat-log-panel {
+    flex-grow: 1;
+    height: 100%;
+}
+
+.speaking-notif-badge {
+    background-color: rgba(0, 230, 118, 0.08);
+    border: 1px solid rgba(0, 230, 118, 0.25);
+    color: var(--green-glow);
+    font-size: 9px;
+    font-weight: bold;
+    padding: 2px 8px;
+    border-radius: 4px;
+    animation: blinkEffect 1s infinite alternate;
+}
+
+.conversation-log-container {
+    flex-grow: 1;
+    overflow-y: auto;
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding-right: 4px;
+}
+
+/* Chat bubble aesthetics */
+.convo-log-item {
+    display: flex;
+    flex-direction: column;
+    max-width: 90%;
+}
+
+.convo-log-item.assistant {
+    align-self: flex-start;
+}
+.convo-log-item.user {
+    align-self: flex-end;
+    align-items: flex-end;
+}
+
+.item-header-meta {
+    font-size: 10px;
+    color: var(--text-dim);
+    margin-bottom: 6px;
+    font-weight: bold;
+}
+.convo-log-item.user .item-header-meta {
+    color: var(--cyan-glow);
+}
+
+.item-bubble-box {
+    padding: 12px 14px;
+    border-radius: 6px;
+    font-size: 11px;
+    line-height: 1.5;
+}
+
+.convo-log-item.assistant .item-bubble-box {
+    background-color: rgba(16, 26, 42, 0.6);
+    border: 1px solid rgba(0, 188, 212, 0.15);
+    color: var(--text-primary);
+    border-top-left-radius: 0;
+}
+
+.convo-log-item.user .item-bubble-box {
+    background-color: rgba(0, 188, 212, 0.06);
+    border: 1px solid rgba(0, 188, 212, 0.3);
+    color: var(--text-primary);
+    border-top-right-radius: 0;
+}
+
+/* Executed Command Feedback Cards */
+.execution-card {
+    border: 1px solid rgba(0, 230, 118, 0.35) !important;
+    background-color: rgba(0, 230, 118, 0.02) !important;
+    padding: 10px 12px;
+    border-radius: 4px;
+    margin-top: 6px;
+}
+.exec-header {
+    font-size: 10px;
+    font-weight: bold;
+    color: var(--green-glow);
+    display: flex;
+    align-items: center;
+    gap: 6px;
+}
+.exec-desc {
+    font-size: 9px;
+    color: var(--text-dim);
+    margin-top: 4px;
+}
+
+/* --- BOTTOM EQUALIZER FOOTER --- */
+.system-bottom-equalizer {
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    width: 100%;
+    height: 25px;
+    margin-top: auto;
+    padding: 0 4px;
+    gap: 3px;
+}
+.eq-bar {
+    flex-grow: 1;
+    width: 2px;
+    background-color: rgba(0, 188, 212, 0.05);
+    border-radius: 1px;
+    height: 4px;
+    transition: height 0.15s ease-out;
+}
+
+/* --- SYSTEM KEYFRAME ANIMATIONS --- */
+@keyframes ringSpin {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(360deg); }
+}
+@keyframes ringSpinCounter {
+    0% { transform: rotate(0deg); }
+    100% { transform: rotate(-360deg); }
+}
+@keyframes orbFloating {
+    0%, 100% { transform: translateY(0px); }
+    50% { transform: translateY(-8px); }
+}
+@keyframes soundAbsorbing {
+    0% { transform: scale(1); border-color: var(--cyan-glow); }
+    100% { transform: scale(1.04); border-color: #80deea; }
+}
+@keyframes soundOutputting {
+    0% { transform: scale(1); border-color: var(--green-glow); }
+    100% { transform: scale(1.06); border-color: #a5d6a7; }
+}
+@keyframes blinkEffect {
+    0% { opacity: 0.4; }
+    100% { opacity: 1; }
+}
+@keyframes verticalScan {
+    0% { top: -100%; }
+    100% { top: 100%; }
+}
+
+/* Custom Scrollbar */
+::-webkit-scrollbar {
+    width: 4px;
+}
+::-webkit-scrollbar-track {
+    background: transparent;
+}
+::-webkit-scrollbar-thumb {
+    background: rgba(0, 188, 212, 0.12);
+    border-radius: 2px;
+}
+::-webkit-scrollbar-thumb:hover {
+    background: rgba(0, 188, 212, 0.3);
+}
