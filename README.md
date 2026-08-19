@@ -2,6 +2,8 @@
 
 > An AI-powered personal voice assistant for Windows that understands voice commands, responds using speech, and performs system-level automation.
 
+![DEXTER AI Screenshot](Screenshot%202.png)
+
 ## 🚀 Overview
 
 DEXTER AI is a personal AI voice assistant designed to interact with the Windows desktop through natural voice commands.
